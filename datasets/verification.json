@@ -1,0 +1,102 @@
+{
+  "cobol-javatrans": {
+    "records": 143,
+    "paired_records": 143,
+    "tests_present": 143
+  },
+  "mig4": {
+    "Boto-Boto3.csv": {
+      "records": 200,
+      "both_sides_nonempty": 200
+    },
+    "JUnit-TestNG.csv": {
+      "records": 200,
+      "both_sides_nonempty": 200
+    },
+    "Mockito-EasyMock.csv": {
+      "records": 200,
+      "both_sides_nonempty": 197
+    },
+    "Request-Urllib.csv": {
+      "records": 200,
+      "both_sides_nonempty": 200
+    }
+  },
+  "pymigbench": {
+    "yaml_files": 321
+  },
+  "swe-refactor-bench": {
+    "tasks": 20
+  },
+  "bump": {
+    "benchmark_json_files": 571
+  },
+  "timemachine-bench": {
+    "timemachine-bench-full.jsonl": {
+      "records": 1145
+    },
+    "timemachine-bench-random.jsonl": {
+      "records": 100
+    },
+    "timemachine-bench-verified.jsonl": {
+      "records": 100
+    }
+  },
+  "codemenv": {
+    "combine_code_id.jsonl": {
+      "records": 191
+    },
+    "easy_code.jsonl": {
+      "records": 396
+    },
+    "hard_code.jsonl": {
+      "records": 191
+    },
+    "java_code.jsonl": {
+      "records": 335
+    },
+    "single_code_id.jsonl": {
+      "records": 396
+    }
+  },
+  "codeupdatearena": {
+    "arena-ungrouped.jsonl": {
+      "records": 670
+    }
+  },
+  "migrationbench": {
+    "full": {
+      "records": 5102
+    },
+    "selected": {
+      "records": 300
+    }
+  },
+  "js-typescript": {
+    "archive_entries": 7861,
+    "uncompressed_bytes": 1302573675,
+    "first_entries": [
+      "data-github/",
+      "data-github/colaborators/",
+      "data-github/colaborators/Babylon.js/",
+      "data-github/colaborators/Babylon.js/Babylon.js_colaborators.csv",
+      "data-github/colaborators/NativeBase/",
+      "data-github/colaborators/NativeBase/NativeBase_colaborators.csv",
+      "data-github/colaborators/PicGo/",
+      "data-github/colaborators/PicGo/PicGo_colaborators.csv"
+    ]
+  },
+  "download_integrity": {
+    "checked_date": "2026-12-12",
+    "status": "complete",
+    "dataset_count": 11,
+    "downloaded_payload_files": 1377,
+    "downloaded_payload_bytes": 42060357608,
+    "stored_bytes_including_extracted_snapshots": 44783477637,
+    "java_kotlin_archives": 1357,
+    "java_kotlin_published_md5_matches": 1357,
+    "java_kotlin_zip_headers_valid": 1357,
+    "unfinished_partial_files": 0,
+    "errors": []
+  }
+}
