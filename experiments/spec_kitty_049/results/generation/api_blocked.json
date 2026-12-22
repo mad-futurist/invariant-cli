@@ -1,0 +1,9 @@
+{
+  "status": "blocked",
+  "http_status": 429,
+  "error_type": "insufficient_quota",
+  "code": "credit_balance_exhausted",
+  "completed_generations": 0,
+  "billable_usage_reported": 0,
+  "credentials_written_to_disk": false
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "candidate": "C01",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C02",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C03",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C04",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C05",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C06",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C07",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C08",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C09",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C10",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  },
+  {
+    "candidate": "C11",
+    "merge_functions": [],
+    "helper_functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "scoped_structural_verdict": "INCONCLUSIVE",
+    "reason": "Entry point is omitted; current IR cannot establish helper reuse"
+  }
+]

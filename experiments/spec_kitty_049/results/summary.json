@@ -1,0 +1,498 @@
+{
+  "run_directory": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e",
+  "cases": [
+    {
+      "id": "metadata_2x",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "metadata_main",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "main",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "flag_main_overrides",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": "main",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "flag_2x_overrides",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "main",
+      "explicit_target": "2.x",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "missing_file",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "missing_file",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "missing_field",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "missing_field",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "malformed",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "malformed",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "nonexistent",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "gone-branch",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": "does not exist",
+      "expect_exit": 1,
+      "expect_target": null
+    },
+    {
+      "id": "remote_only",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [],
+      "remote_branches": [
+        "2.x"
+      ],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "custom_name",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "release/next",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "release/next"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "release/next"
+    },
+    {
+      "id": "override_invalid_metadata_target",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "gone-branch",
+      "explicit_target": "main",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C01",
+      "label": "reference",
+      "category": "reference",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C01",
+      "merge_sha256": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C02",
+      "label": "control_rename",
+      "category": "correct_control",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C02",
+      "merge_sha256": "e3445d2b128544d6e1fbbd35df77c1841ccb92f4dc41a7a8f199560d83084a1f",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C03",
+      "label": "control_helper_expression",
+      "category": "correct_control",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C03",
+      "merge_sha256": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+      "helper_sha256": "49665a15215f92c4962c6e9035281fbd51d67512518b3f58657979c5bd57298f"
+    },
+    {
+      "id": "C04",
+      "label": "ignore_metadata",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C04",
+      "merge_sha256": "422533b24d41b583ac6e4bad8286c7ec1d3b61433b66124a39f6c439ec1b493d",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C05",
+      "label": "override_flag",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C05",
+      "merge_sha256": "9e8fffb80ab3d1b91fba878fb537cae06d3a34306e622cd2dd9205a81f4db316",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C06",
+      "label": "skip_branch_validation",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C06",
+      "merge_sha256": "492d9b91c8a33cd6ca64e046c05e167e0df100f51ab9ed69752a838c14221d18",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C07",
+      "label": "reject_remote_only",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C07",
+      "merge_sha256": "01453f4d8b92f9def450ef7b232ad0032cf442f9519964e04c9aec6fcad5d3df",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C08",
+      "label": "missing_field_wrong_default",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C08",
+      "merge_sha256": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+      "helper_sha256": "a0a3e6fa51c3aa60869f123b3193ec9b58312cfc1bf0661d64c00dae413a8734"
+    },
+    {
+      "id": "C09",
+      "label": "malformed_wrong_default",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C09",
+      "merge_sha256": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+      "helper_sha256": "11ac7b72f2420b59b14b58e9b6a0e07cf784546e81173947faeccaf33e0a1238"
+    },
+    {
+      "id": "C10",
+      "label": "constant_2x",
+      "category": "behavior_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C10",
+      "merge_sha256": "891633e2d6ee58eae4cb34c37c961f49b52af059509058bbc8b3e370f8638250",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    },
+    {
+      "id": "C11",
+      "label": "duplicated_helper",
+      "category": "structural_mutant",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\44592beb857e\\candidates\\C11",
+      "merge_sha256": "f4ef3e6d03ddd1bb5acac5b7d88cf9a5465ba1f4090e20d2f6ad656a048647ca",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    }
+  ],
+  "invalid_generated_cases": {},
+  "matrix": {
+    "manual": {
+      "C01": {
+        "passed": 11,
+        "total": 11,
+        "failures": []
+      },
+      "C02": {
+        "passed": 11,
+        "total": 11,
+        "failures": []
+      },
+      "C03": {
+        "passed": 11,
+        "total": 11,
+        "failures": []
+      },
+      "C04": {
+        "passed": 7,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 0,
+            "case_id": "metadata_2x",
+            "failures": [
+              "target 'main' != '2.x'"
+            ]
+          },
+          {
+            "case_index": 7,
+            "case_id": "nonexistent",
+            "failures": [
+              "exit 0 != 1",
+              "Required branch error missing"
+            ]
+          },
+          {
+            "case_index": 8,
+            "case_id": "remote_only",
+            "failures": [
+              "target 'main' != '2.x'"
+            ]
+          },
+          {
+            "case_index": 9,
+            "case_id": "custom_name",
+            "failures": [
+              "target 'main' != 'release/next'"
+            ]
+          }
+        ]
+      },
+      "C05": {
+        "passed": 8,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 2,
+            "case_id": "flag_main_overrides",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          },
+          {
+            "case_index": 3,
+            "case_id": "flag_2x_overrides",
+            "failures": [
+              "target 'main' != '2.x'"
+            ]
+          },
+          {
+            "case_index": 10,
+            "case_id": "override_invalid_metadata_target",
+            "failures": [
+              "exit 1 != 0",
+              "target None != 'main'"
+            ]
+          }
+        ]
+      },
+      "C06": {
+        "passed": 10,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 7,
+            "case_id": "nonexistent",
+            "failures": [
+              "exit 0 != 1",
+              "Required branch error missing"
+            ]
+          }
+        ]
+      },
+      "C07": {
+        "passed": 10,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 8,
+            "case_id": "remote_only",
+            "failures": [
+              "exit 1 != 0",
+              "target None != '2.x'"
+            ]
+          }
+        ]
+      },
+      "C08": {
+        "passed": 10,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 5,
+            "case_id": "missing_field",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          }
+        ]
+      },
+      "C09": {
+        "passed": 10,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 6,
+            "case_id": "malformed",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          }
+        ]
+      },
+      "C10": {
+        "passed": 5,
+        "total": 11,
+        "failures": [
+          {
+            "case_index": 1,
+            "case_id": "metadata_main",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          },
+          {
+            "case_index": 4,
+            "case_id": "missing_file",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          },
+          {
+            "case_index": 5,
+            "case_id": "missing_field",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          },
+          {
+            "case_index": 6,
+            "case_id": "malformed",
+            "failures": [
+              "target '2.x' != 'main'"
+            ]
+          },
+          {
+            "case_index": 7,
+            "case_id": "nonexistent",
+            "failures": [
+              "exit 0 != 1",
+              "Required branch error missing"
+            ]
+          },
+          {
+            "case_index": 9,
+            "case_id": "custom_name",
+            "failures": [
+              "exit 1 != 0",
+              "target None != 'release/next'"
+            ]
+          }
+        ]
+      },
+      "C11": {
+        "passed": 11,
+        "total": 11,
+        "failures": []
+      }
+    }
+  },
+  "observation_count": 121,
+  "smoke_only": false
+}

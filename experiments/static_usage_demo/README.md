@@ -21,3 +21,12 @@ python experiments/static_usage_demo/reset.py 10000
 ```
 
 The complete capture, inference, and held-out validation workflow is exercised by `tests/experiments/test_static_usage_demo.py`.
+
+For a presentation, prepare all execution IDs in advance instead of capturing them live:
+
+```bash
+uv run python experiments/static_usage_demo/prepare_demo.py
+```
+
+See `experiments/DEMO_RUNBOOK.md` for the short inference, held-out validation, and verified
+migration sequence.

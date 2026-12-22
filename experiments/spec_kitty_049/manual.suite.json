@@ -1,0 +1,214 @@
+{
+  "notes": "Manual reference suite; not an independent LLM generation",
+  "cases": [
+    {
+      "id": "metadata_2x",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "metadata_main",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "main",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "flag_main_overrides",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": "main",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "flag_2x_overrides",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "main",
+      "explicit_target": "2.x",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "missing_file",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "missing_file",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "missing_field",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "missing_field",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "malformed",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "malformed",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    },
+    {
+      "id": "nonexistent",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "gone-branch",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": "does not exist",
+      "expect_exit": 1,
+      "expect_target": null
+    },
+    {
+      "id": "remote_only",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [],
+      "remote_branches": [
+        "2.x"
+      ],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "custom_name",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "release/next",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "release/next"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "release/next"
+    },
+    {
+      "id": "override_invalid_metadata_target",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "gone-branch",
+      "explicit_target": "main",
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    }
+  ]
+}

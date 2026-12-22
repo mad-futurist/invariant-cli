@@ -1,0 +1,8 @@
+{
+  "system": "Windows",
+  "release": "11",
+  "architecture": "AMD64",
+  "harness_python": "3.12.13 (main, Aug  5 2026, 17:14:30) [MSC v.1944 64 bit (AMD64)]",
+  "git": "git version 2.51.0.windows.1",
+  "upstream_python": "Python 3.12.13"
+}
