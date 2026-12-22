@@ -1,0 +1,126 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "store": false,
+  "instructions": "Generate a compact executable acceptance-test suite from the provided historical\nspecification. Return JSON matching the schema. You do not know evaluation candidates or defect labels.\nOnly score FR-001, FR-002, FR-003, FR-006 and directly relevant branch-resolution edge cases.\nFR-004 on inferred feature branches conflicts with later review and is excluded. Do NOT generate tests\nwith feature_flag=false on a numeric feature/WP branch. Other nonfunctional, structural, template,\nwarning and release-process requirements are outside this run. Expected results come from requirements,\nnot from observed implementation. Code/IR, when provided, are supplementary context, not an oracle.\n\nFIXTURE API (same for every test): a new real git repository with primary branch main. A local bare\norigin and origin/HEAD -> origin/main are created. main always exists locally and remotely. All requested\nlocal_branches are created at the initial commit, all remote_branches on origin and fetched. The current\nbranch is also created locally if needed. Metadata is at kitty-specs/049-fixture/meta.json. valid writes\ntarget_branch=metadata_target (must be a nonempty string); missing_field writes {}; missing_file creates\nno file; malformed writes invalid JSON. Metadata creation is committed. Never create real worktrees.\nfeature_flag=true supplies --feature 049-fixture. explicit_target supplies --target when not null.\nThe runner executes the real spec-kitty merge --dry-run --json in this repository. No implementation mocks.\nAll branches must be ordinary valid git branch names, not option-like names. Use current_branch=main\nwith feature_flag=true; for no feature flag use an unrelated branch such as topic-check to avoid the\nseparate already-on-target refusal. Use <=12 cases and cover distinct obligations/edge cases, not duplicates.\nexpect_exit is 0 for successful planning and 1 for a nonexistent resolved target. expect_target is the\nexact chosen target on success, null on refusal. error_contains is a short required error substring on\nrefusal (e.g. 'does not exist'), null on success. Assert behavior, not exact prose/paths/version.\nEach case must include at least one of the four scoped requirement IDs and explain its assertion.\nDo not invent malformed-schema behaviors (e.g. null target_branch) not specified in this scope.\n",
+  "input": "SPECIFICATION:\n# Feature Specification: Fix Merge Target Branch Resolution\n\n**Feature Branch**: `049-fix-merge-target-resolution`\n**Created**: 2026-03-10\n**Status**: Draft\n**Input**: Hotfix for CRITICAL bug where `spec-kitty merge` ignores feature `meta.json` `target_branch` and defaults to repo primary branch, causing merges into the wrong branch for dual-branch features.\n\n## User Scenarios & Testing *(mandatory)*\n\n### User Story 1 - Merge Resolves Correct Target Branch (Priority: P1)\n\nA developer working on a feature that targets `2.x` (as declared in `meta.json`) runs `spec-kitty merge --feature 049-fix-merge-target-resolution`. The merge operation reads `target_branch` from the feature's `meta.json` and merges into `2.x`, not `main`.\n\n**Why this priority**: This is the entire reason for the hotfix. Wrong-target merge is destructive and has already caused real failures in production (v2.0.5).\n\n**Independent Test**: Run `spec-kitty merge --dry-run --feature <slug>` for a feature whose `meta.json` declares `target_branch: \"2.x\"`. The dry-run output must show `target_branch: \"2.x\"`, not `\"main\"`.\n\n**Acceptance Scenarios**:\n\n1. **Given** a feature with `meta.json` containing `target_branch: \"2.x\"`, **When** `spec-kitty merge --feature <slug>` is run without `--target`, **Then** the merge targets `2.x`.\n2. **Given** a feature with `meta.json` containing `target_branch: \"main\"`, **When** `spec-kitty merge --feature <slug>` is run without `--target`, **Then** the merge targets `main`.\n3. **Given** a feature with `meta.json` containing `target_branch: \"2.x\"`, **When** `spec-kitty merge --feature <slug> --target main` is run, **Then** the explicit `--target main` overrides `meta.json` and the merge targets `main`.\n4. **Given** a feature with no `meta.json` or a `meta.json` missing `target_branch`, **When** `spec-kitty merge --feature <slug>` is run, **Then** the merge falls back to `resolve_primary_branch()` (existing behavior preserved).\n\n---\n\n### User Story 2 - Merge Template Uses Single Canonical Command (Priority: P1)\n\nAn AI agent executing the `/spec-kitty.merge` slash command follows the template instructions and runs `spec-kitty merge --feature <slug>`, which is the single canonical merge API. The template frontmatter and body both reference only this command. No alternative command paths are documented.\n\n**Why this priority**: The template inconsistency amplifies the bug — split guidance between two command paths is exactly how LLMs get nondeterministic tool choice and prompt drift.\n\n**Independent Test**: Read the merge command template and verify that frontmatter and body both reference only `spec-kitty merge --feature <slug>`. No mention of `spec-kitty agent feature merge` anywhere in the template.\n\n**Acceptance Scenarios**:\n\n1. **Given** the merge command template, **When** an agent reads it, **Then** the frontmatter description and body instructions reference only `spec-kitty merge --feature <slug>`.\n2. **Given** the merge command template, **When** an agent follows the documented merge command, **Then** the command resolves `target_branch` from feature metadata (not `resolve_primary_branch()`).\n\n---\n\n### User Story 3 - No-Feature Merge Preserves Existing Behavior (Priority: P2)\n\nA developer running `spec-kitty merge` without `--feature` gets the existing fallback behavior (`resolve_primary_branch()`). The hotfix must not break this path.\n\n**Why this priority**: Backward compatibility. Some users may invoke merge without an explicit feature flag.\n\n**Independent Test**: Run `spec-kitty merge --dry-run` without `--feature` and verify it still resolves to the repository's primary branch.\n\n**Acceptance Scenarios**:\n\n1. **Given** no `--feature` flag is provided, **When** `spec-kitty merge` is run, **Then** target branch resolves via `resolve_primary_branch()` (unchanged from current behavior).\n\n---\n\n### Edge Cases\n\n- What happens when `meta.json` exists but `target_branch` field is missing? Falls back to `resolve_primary_branch()`.\n- What happens when `meta.json` exists but is malformed JSON? Falls back to `resolve_primary_branch()` with a warning.\n- What happens when `--target` is explicitly provided alongside `--feature`? Explicit `--target` wins.\n- What happens when the target branch in `meta.json` no longer exists in the repo? Hard error — do not silently fall back to a different branch.\n\n## Requirements *(mandatory)*\n\n### Functional Requirements\n\n| ID | Requirement | Status |\n|----|-------------|--------|\n| FR-001 | Top-level `spec-kitty merge` MUST resolve `target_branch` from the feature's `meta.json` when `--feature` is provided and `--target` is not | Draft |\n| FR-002 | Explicit `--target` flag MUST override `meta.json` `target_branch` in all cases | Draft |\n| FR-003 | When `--feature` is provided but `meta.json` is missing or lacks `target_branch`, the system MUST fall back to `resolve_primary_branch()` | Draft |\n| FR-004 | When `--feature` is not provided, target resolution MUST remain unchanged (use `resolve_primary_branch()`) | Draft |\n| FR-005 | The merge command template MUST route agents to a command path that consults feature metadata for target resolution | Draft |\n| FR-006 | When `meta.json` specifies a `target_branch` that does not exist as a local or remote branch, the merge MUST fail with a clear error rather than silently falling back | Draft |\n\n### Non-Functional Requirements\n\n| ID | Requirement | Threshold | Status |\n|----|-------------|-----------|--------|\n| NFR-001 | Target resolution from `meta.json` MUST add no more than 100ms to merge startup | <100ms | Draft |\n| NFR-002 | Regression test suite for target resolution MUST cover at least: `2.x` target, `main` target, missing `meta.json`, explicit `--target` override | 4+ test cases | Draft |\n\n### Constraints\n\n| ID | Constraint | Status |\n|----|------------|--------|\n| C-001 | Fix MUST land on `2.x` branch first, then be ported to `main` via separate PR | Draft |\n| C-002 | Fix MUST NOT change the behavior of `spec-kitty agent feature merge` (already correct) | Draft |\n| C-003 | Fix MUST NOT introduce new dependencies | Draft |\n| C-004 | The `get_feature_target_branch()` function in `feature_detection.py` MUST be reused (not duplicated) for the top-level merge fix | Draft |\n\n### Key Entities\n\n- **Feature metadata** (`meta.json`): Contains `target_branch` field that declares where a feature's work packages should be merged.\n- **Merge target resolution**: The logic that determines which branch receives merged work — currently split between `resolve_primary_branch()` (generic) and `get_feature_target_branch()` (feature-aware).\n- **Merge command template** (`merge.md`): The prompt template that tells AI agents which command to run for merge operations.\n\n## Success Criteria *(mandatory)*\n\n### Measurable Outcomes\n\n| ID | Criterion |\n|----|-----------|\n| SC-001 | `spec-kitty merge --feature <slug> --dry-run` returns the correct `target_branch` from `meta.json` in 100% of test cases |\n| SC-002 | No regression: `spec-kitty merge` without `--feature` continues to resolve via `resolve_primary_branch()` |\n| SC-003 | Merge template produces consistent agent behavior — frontmatter and body reference the same command path |\n| SC-004 | All regression tests pass for: feature targeting `2.x`, feature targeting `main`, missing meta.json, explicit `--target` override, nonexistent target branch error |\n\n## Assumptions\n\n- The existing `get_feature_target_branch()` function in `feature_detection.py` (lines 645-696) is correct and battle-tested via the agent merge path.\n- The `resolve_primary_branch()` function in `git_ops.py` (lines 262-319) is correct for the no-feature fallback case.\n- The merge template source is at `src/specify_cli/missions/software-dev/command-templates/merge.md` (not the generated agent copies).\n\n## Out of Scope\n\n- Feature auto-detection fallback fix (deferred to stabilization feature)\n- Task ID `[T005]` bracket normalization (deferred)\n- Dossier snapshot exclusion from research output checks (deferred)\n- Constitution bootstrap noise suppression (deferred)\n- Version stamping expansion (deferred)\n- Any changes to `spec-kitty agent feature merge` (already correct)\n",
+  "reasoning": {
+    "effort": "low"
+  },
+  "max_output_tokens": 6500,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "acceptance_suite",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "string"
+          },
+          "cases": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "requirement_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "metadata_kind": {
+                  "type": "string",
+                  "enum": [
+                    "valid",
+                    "missing_file",
+                    "missing_field",
+                    "malformed"
+                  ]
+                },
+                "metadata_target": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "explicit_target": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "feature_flag": {
+                  "type": "boolean"
+                },
+                "current_branch": {
+                  "type": "string"
+                },
+                "local_branches": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "remote_branches": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "expect_exit": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "expect_target": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "error_contains": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "requirement_ids",
+                "rationale",
+                "metadata_kind",
+                "metadata_target",
+                "explicit_target",
+                "feature_flag",
+                "current_branch",
+                "local_branches",
+                "remote_branches",
+                "expect_exit",
+                "expect_target",
+                "error_contains"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "notes",
+          "cases"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "merge.py": {
+    "requested_functions": [
+      "merge"
+    ],
+    "functions": [],
+    "nodes": [],
+    "edges": [],
+    "limitation": "Missing functions and unresolved status are NOT proof of compliance."
+  },
+  "feature_detection.py": {
+    "requested_functions": [
+      "get_feature_target_branch"
+    ],
+    "functions": [
+      {
+        "id": "feature_detection.get_feature_target_branch",
+        "module": "feature_detection",
+        "name": "get_feature_target_branch",
+        "parameters": [
+          "repo_root",
+          "feature_slug"
+        ],
+        "resolution": "unresolved"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "feature_detection:get_feature_target_branch:583:4:parameter:1",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "parameter",
+        "label": "repo_root"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:583:4:parameter:2",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "parameter",
+        "label": "feature_slug"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:619:21:call:3",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "call",
+        "label": "_get_main_repo_root"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:619:4:variable:4",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "value",
+        "label": "main_repo_root"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:620:18:operation:5",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "operation",
+        "label": "divide"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:620:18:operation:6",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "operation",
+        "label": "divide"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:620:4:variable:7",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "value",
+        "label": "feature_dir"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:621:16:operation:8",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "operation",
+        "label": "divide"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:621:4:variable:9",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "value",
+        "label": "meta_file"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:623:15:call:10",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "call",
+        "label": "resolve_primary_branch"
+      },
+      {
+        "id": "feature_detection:get_feature_target_branch:623:4:variable:11",
+        "function_id": "feature_detection.get_feature_target_branch",
+        "kind": "value",
+        "label": "fallback"
+      }
+    ],
+    "edges": [
+      {
+        "source": "feature_detection:get_feature_target_branch:583:4:parameter:1",
+        "target": "feature_detection:get_feature_target_branch:619:21:call:3",
+        "kind": "argument_to",
+        "argument_slot": 0
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:583:4:parameter:2",
+        "target": "feature_detection:get_feature_target_branch:620:18:operation:6",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:619:21:call:3",
+        "target": "feature_detection:get_feature_target_branch:619:4:variable:4",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:619:4:variable:4",
+        "target": "feature_detection:get_feature_target_branch:620:18:operation:5",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:619:4:variable:4",
+        "target": "feature_detection:get_feature_target_branch:623:15:call:10",
+        "kind": "argument_to",
+        "argument_slot": 0
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:620:18:operation:5",
+        "target": "feature_detection:get_feature_target_branch:620:18:operation:6",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:620:18:operation:6",
+        "target": "feature_detection:get_feature_target_branch:620:4:variable:7",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:620:4:variable:7",
+        "target": "feature_detection:get_feature_target_branch:621:16:operation:8",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:621:16:operation:8",
+        "target": "feature_detection:get_feature_target_branch:621:4:variable:9",
+        "kind": "flows_to",
+        "argument_slot": null
+      },
+      {
+        "source": "feature_detection:get_feature_target_branch:623:15:call:10",
+        "target": "feature_detection:get_feature_target_branch:623:4:variable:11",
+        "kind": "flows_to",
+        "argument_slot": null
+      }
+    ],
+    "limitation": "Missing functions and unresolved status are NOT proof of compliance."
+  }
+}

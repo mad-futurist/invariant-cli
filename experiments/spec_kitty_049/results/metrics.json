@@ -1,0 +1,27 @@
+{
+  "scope": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-006"
+  ],
+  "suites": {
+    "manual": {
+      "behavior_mutants_detected": 7,
+      "behavior_mutants_total": 7,
+      "correct_control_candidates_rejected": 0,
+      "correct_control_candidates_total": 2,
+      "reference_cases_passed": 11,
+      "reference_cases_total": 11,
+      "structural_mutants_detected_by_runtime": 0,
+      "structural_mutants_total": 1
+    }
+  },
+  "cli_executions": 121,
+  "infrastructure_errors": 0,
+  "observations_without_json_payload": 0,
+  "git_state_unchanged": 121,
+  "llm_completed_generations": 0,
+  "ir_audit_inconclusive_candidates": 11,
+  "ir_audit_is_gate_execution": false
+}

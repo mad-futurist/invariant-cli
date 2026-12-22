@@ -209,6 +209,11 @@ tempCodeRunnerFile.py
 # Invariant local workspace artifacts
 .invariant/
 
+# Downloaded dataset payloads; keep the catalog, checksums and downloader in Git.
+/datasets/*/
+/datasets/*.part
+/datasets/manifest.json.tmp
+
 # Local Codex collaboration journal
 agent.md
 

@@ -1,0 +1,9 @@
+{
+  "commit": "c26d976b73ad3fb34176179ed19af92df61def71",
+  "files": {
+    "kitty-specs/049-fix-merge-target-resolution/spec.md": "096fe754e69a91b6ad1c185fc9e3be5066ae5749e2dd1cec45ce38f9223bb9c0",
+    "src/specify_cli/cli/commands/merge.py": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+    "src/specify_cli/core/feature_detection.py": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba",
+    "pyproject.toml": "6587e8898932ef216fb1af1af1773576d556205371b0b1be1189bb1710cc01f5"
+  }
+}

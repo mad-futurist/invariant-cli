@@ -1,0 +1,2 @@
+# Frozen experiment requests must retain the exact bytes recorded in request_hashes.json.
+experiments/spec_kitty_049/requests/*.json -text whitespace=cr-at-eol

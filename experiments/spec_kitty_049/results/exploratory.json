@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "id": "disputed_no_feature_flag",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": false,
+      "current_branch": "049-fixture",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    },
+    {
+      "id": "malformed_warning_observation",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "malformed",
+      "metadata_target": null,
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "main"
+    }
+  ],
+  "observations": [
+    {
+      "candidate": "C01",
+      "case_index": 0,
+      "case_id": "disputed_no_feature_flag",
+      "returncode": 0,
+      "payload": {
+        "spec_kitty_version": "2.0.9",
+        "feature_slug": "049-fixture",
+        "target_branch": "2.x",
+        "all_wp_branches": [],
+        "effective_wp_branches": [],
+        "skipped_already_in_target": [],
+        "skipped_ancestor_of": {},
+        "planned_steps": [
+          "git checkout 2.x",
+          "git pull --ff-only",
+          "git merge --no-ff 049-fixture",
+          "git branch -d 049-fixture"
+        ],
+        "reason_summary": [
+          "Legacy/single-branch merge plan generated."
+        ]
+      },
+      "stdout": "{\"spec_kitty_version\": \"2.0.9\", \"feature_slug\": \"049-fixture\", \"target_branch\": \"2.x\", \"all_wp_branches\": [], \"effective_wp_branches\": [], \"skipped_already_in_target\": [], \"skipped_ancestor_of\": {}, \"planned_steps\": [\"git checkout 2.x\", \"git pull --ff-only\", \"git merge --no-ff 049-fixture\", \"git branch -d 049-fixture\"], \"reason_summary\": [\"Legacy/single-branch merge plan generated.\"]}\n",
+      "stderr": "",
+      "state_unchanged": true,
+      "elapsed_seconds": 3.047
+    },
+    {
+      "candidate": "C01",
+      "case_index": 1,
+      "case_id": "malformed_warning_observation",
+      "returncode": 0,
+      "payload": {
+        "spec_kitty_version": "2.0.9",
+        "feature_slug": "049-fixture",
+        "target_branch": "main",
+        "all_wp_branches": [],
+        "effective_wp_branches": [],
+        "skipped_already_in_target": [],
+        "skipped_ancestor_of": {},
+        "planned_steps": [
+          "git checkout main",
+          "git pull --ff-only",
+          "git merge --no-ff 049-fixture",
+          "git branch -d 049-fixture"
+        ],
+        "reason_summary": [
+          "Legacy/single-branch merge plan generated."
+        ]
+      },
+      "stdout": "{\"spec_kitty_version\": \"2.0.9\", \"feature_slug\": \"049-fixture\", \"target_branch\": \"main\", \"all_wp_branches\": [], \"effective_wp_branches\": [], \"skipped_already_in_target\": [], \"skipped_ancestor_of\": {}, \"planned_steps\": [\"git checkout main\", \"git pull --ff-only\", \"git merge --no-ff 049-fixture\", \"git branch -d 049-fixture\"], \"reason_summary\": [\"Legacy/single-branch merge plan generated.\"]}\n",
+      "stderr": "",
+      "state_unchanged": true,
+      "elapsed_seconds": 2.515
+    }
+  ],
+  "scored": false,
+  "literal_spec_expectations": {
+    "disputed_no_feature_flag": "main, superseded by later review intent",
+    "malformed_warning_observation": "fallback with a warning"
+  }
+}

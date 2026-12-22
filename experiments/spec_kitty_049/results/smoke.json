@@ -1,0 +1,47 @@
+{
+  "run_directory": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\ff7ccecfc061",
+  "cases": [
+    {
+      "id": "metadata_2x",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "rationale": "Manual requirement-derived case",
+      "metadata_kind": "valid",
+      "metadata_target": "2.x",
+      "explicit_target": null,
+      "feature_flag": true,
+      "current_branch": "main",
+      "local_branches": [
+        "2.x"
+      ],
+      "remote_branches": [],
+      "error_contains": null,
+      "expect_exit": 0,
+      "expect_target": "2.x"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C01",
+      "label": "reference",
+      "category": "reference",
+      "overlay": "C:\\Users\\yassi\\OneDrive\\Desktop\\invariant-cli\\.invariant\\spec-kitty-049\\runs\\ff7ccecfc061\\candidates\\C01",
+      "merge_sha256": "ab3a0362950a7748d3c6a9b4eb932935352b6b7e8008c7202663703ecec029e1",
+      "helper_sha256": "f87f5984c86f9ffc20e6bddb200e6d495a39a7d0a28c5a17274e5223e8adc0ba"
+    }
+  ],
+  "invalid_generated_cases": {},
+  "invalid_generated_suites": {},
+  "matrix": {
+    "manual": {
+      "C01": {
+        "passed": 1,
+        "total": 1,
+        "failures": []
+      }
+    }
+  },
+  "observation_count": 1,
+  "smoke_only": true
+}

@@ -1,0 +1,29 @@
+{
+  "archive": "datasets-2026-12-22.tar",
+  "verified_date": "2026-12-22",
+  "format": "tar",
+  "compression": "none (downloaded ZIP payloads preserved)",
+  "files": 13924,
+  "stored_file_bytes": 44783480518,
+  "archive_bytes": 44807659520,
+  "manifest_payload_files_verified": 1377,
+  "verification": "Every archived file read back and matched against source SHA-256; downloaded payloads also matched manifest SHA-256.",
+  "local_archive_directory": "~/invariant-cli-archives",
+  "inventory": "datasets-2026-12-22.inventory.json",
+  "inventory_sha256": "e2eb5d1d07bf804ddd8785528e4553c8a4bf99a3b5e902ae12ebb2b5eeb833f1",
+  "dataset_count": 11,
+  "working_payload_directories_archived": [
+    "bump",
+    "cobol-javatrans",
+    "codemenv",
+    "codeupdatearena",
+    "java-kotlin",
+    "js-typescript",
+    "mig4",
+    "migrationbench",
+    "pymigbench",
+    "swe-refactor-bench",
+    "timemachine-bench"
+  ],
+  "unpacked_archive_directory": "~/invariant-cli-archives/datasets-unpacked"
+}

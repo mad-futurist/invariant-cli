@@ -48,7 +48,7 @@ def _capture(demo: Path, app_path: str, amount: str) -> str:
 
 def test_static_usage_demo_end_to_end(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
     demo = tmp_path / "static_usage_demo"
-    shutil.copytree(EXPERIMENT, demo)
+    shutil.copytree(EXPERIMENT, demo, ignore=shutil.ignore_patterns(".invariant"))
     monkeypatch.chdir(demo)
 
     init_result = runner.invoke(app, ["init", "--name", "static-usage-demo"])
